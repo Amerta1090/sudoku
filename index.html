@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Premium Sudoku</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="app-container">
+        <header class="header">
+            <h1>SUDOKU</h1>
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="label">MISTAKES</span>
+                    <span class="value" id="mistakes-counter">0/3</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">TIME</span>
+                    <span class="value" id="timer">00:00</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-area">
+            <div class="board-container">
+                <div id="sudoku-board" class="sudoku-board">
+                    <!-- Grid cells generated via JS -->
+                </div>
+                <div id="win-overlay" class="win-overlay hidden">
+                    <h2>Puzzle Solved!</h2>
+                    <p>Time: <span id="win-time">00:00</span></p>
+                    <button id="btn-new-game-win" class="btn-primary">Play Again</button>
+                </div>
+                <div id="lose-overlay" class="win-overlay hidden">
+                    <h2>Game Over</h2>
+                    <p>Too many mistakes!</p>
+                    <button id="btn-new-game-lose" class="btn-primary">Try Again</button>
+                </div>
+            </div>
+
+            <div class="controls-area">
+                <div class="options-bar">
+                    <select id="difficulty-select" class="dropdown">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                        <option value="expert">Expert</option>
+                    </select>
+                    <button id="btn-new-game" class="btn-outline">New Game</button>
+                </div>
+
+                <div class="tools-bar">
+                    <button id="btn-undo" class="tool-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+                        <span>Undo</span>
+                    </button>
+                    <button id="btn-erase" class="tool-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 18.5a2.5 2.5 0 0 1-5 0v-11a2.5 2.5 0 0 1 5 0v11Z"/><path d="M3 18.5a2.5 2.5 0 0 0 5 0v-11a2.5 2.5 0 0 0-5 0v11Z"/><path d="M8 8.5H16"/><path d="M8 14.5H16"/></svg>
+                        <span>Erase</span>
+                    </button>
+                    <button id="btn-hint" class="tool-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        <span>Hint</span>
+                    </button>
+                </div>
+
+                <div class="numpad" id="numpad">
+                    <!-- Numpad buttons 1-9 generated via JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
